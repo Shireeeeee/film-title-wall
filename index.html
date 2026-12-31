@@ -195,6 +195,166 @@ dialog .danger{color:#ff9679}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #toast{pointer-events:none}
 #waiting{position:absolute;inset:0;width:100%;background:transparent;color:var(--grey);font-size:.92rem}body:has(#waiting:not([hidden])) .control{pointer-events:none;opacity:.5}
+#zoom{font-size:.84rem;font-weight:500;color:#cacbd0;height:38px;gap:6px;padding:0 3px}
+#zoom svg{width:16px}
+#art,#canvas,#mark,#grip,#ghost{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#art,#art button{touch-action:none}
+#canvas,.dragging #canvas{cursor:grab}
+.dragging #canvas,.panning #canvas:active{cursor:grabbing}
+#mark{z-index:2;outline:2px solid var(--orange);box-shadow:inset 0 0 0 1.5px white}
+#grip{border-radius:50%;padding:0;position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:28px;height:28px;color:#251711;background:transparent;display:grid;place-items:center}
+#grip svg{width:23px;height:23px;padding:2px;border-radius:50%;background:var(--orange);border:1.5px solid #fff;box-shadow:0 2px 7px #000b;stroke-width:2.5;transform:rotate(var(--angle))}
+#grip:hover svg{background:#ff956e}
+#targetBox,#ghost{position:absolute;pointer-events:none}
+#targetBox{z-index:3;border:2px solid #fff;background:#ff652c91;box-shadow:0 0 0 2px var(--orange)}
+#ghost{z-index:4;transform:translate(-50%,-100%);text-align:center;display:flex;align-items:center;gap:4px;flex-direction:column;filter:drop-shadow(0 3px 7px #0007)}
+#ghost.below{transform:translate(-50%,0)}
+#ghost canvas{outline:2px solid #fff;border-radius:3px}
+#where{white-space:nowrap;background:#ff8359;color:#151515;border-radius:5px;font-size:.8rem;padding:3px 9px}
+.board:has(.dragging){overflow:visible;z-index:4}
+.under{margin:14px 0 0}
+.editHint{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px 0;margin-top:14px;border-top:1px solid var(--line)}
+#dragTip{font-size:.855rem;color:var(--grey);font-weight:400}
+#batch{min-height:39px;border:1px solid #8c4e39;padding:0 13px;font-size:.88rem;color:#ff9875;background:#34231e;gap:6px;white-space:nowrap}
+#batch svg{width:17px}
+#batch:active{background:#532b20}
+#selection{display:flex;flex-wrap:wrap;}
+.sizer,.zoomBtns,.fullHead,.fineScale{display:flex;align-items:center;gap:8px}
+.sizer{flex-basis:100%;width:100%;font-size:.86rem}
+.sizer input{min-width:20px;flex:1;margin:0;height:36px}
+#scaleValue{width:41px;text-align:right}
+#selection .sizer button,.zoomBtns button{background:#343539;padding:0;width:34px;height:34px;border:1px solid #41434a;font-size:1.12rem}
+#selection .sizer button:hover,.zoomBtns button:hover{background:#44464d}
+#selection .tip{color:var(--grey)}
+#selection button{gap:5px}
+#mode button{flex-direction:column;font-size:.87rem;gap:6px;height:68px;white-space:nowrap}
+#mode svg{width:26px;height:21px}
+#full[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#full .icon{position:static;border:0;margin:0}
+#full .fullHead{padding:max(8px,env(safe-area-inset-top)) 14px 8px;background:#1b1b1d;border-bottom:1px solid var(--line)}
+#pan,#done{font-size:.88rem;padding:0 14px;height:38px}
+#pan{margin-left:auto;border:1px solid #46464e;color:#ddd}
+#pan[aria-pressed=true]{background:#40271e;border-color:var(--orange);color:#ff9875}
+#done{background:var(--orange);color:var(--base)}
+#zoomArea{height:auto;position:relative;overflow:auto;overscroll-behavior:contain;background:radial-gradient(#2d2e32 .85px,transparent .95px) 2px 2px/15px 15px,#101112}
+#mat{flex:none;margin:auto;padding:18px}
+#full #art{max-width:none}
+.fullFoot{background:#1a1b1e;border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+#bigDock{margin:auto;max-width:750px}
+#bigDock .editHint{padding:8px 0 0;margin:0;border:0}
+#bigDock .selection{margin:4px 0 0;border:0;padding:0}
+.zoomBtns{justify-content:center}
+.zoomBtns #zoomValue{width:80px;font: .95rem var(--mono);color:var(--text)}
+#factorBox{max-height:94dvh;width:min(720px,96vw);padding:18px 20px max(16px,env(safe-area-inset-bottom));height:min(850px,93dvh)}
+#factorBox[open]{display:flex;flex-direction:column;overflow:hidden}
+#factorBox .factorHelp{line-height:1.45;font-size:.84rem;margin:7px 0 12px;color:#bfc0c5}
+#thumbs{flex:1 1 0;min-height:0;display:grid;overflow-y:auto;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px 12px;overscroll-behavior:contain;align-content:start}
+#thumbs button{background:#101113;position:relative;border:1.5px solid #41434a;border-radius:7px;height:90px;overflow:hidden}
+#thumbs button canvas{width:100%;height:100%;object-fit:contain}
+#thumbs span{position:absolute;top:4px;right:4px;width:19px;height:19px;border-radius:50%;background:#12131599;border:1.5px solid #fafafaad;display:grid;place-items:center}
+#thumbs button[aria-pressed=true]{border-color:var(--orange);box-shadow:0 0 0 1.5px var(--orange)}
+#thumbs button[aria-pressed=true] span{background:var(--orange);border-color:var(--orange)}
+#thumbs button[aria-pressed=true] span:before{content:'';display:block;width:5px;height:9px;border:solid #161412;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+#thumbs b{position:absolute;left:1px;bottom:0;background:var(--orange);color:var(--base);padding:1px 5px;font:bold .8rem var(--mono);border-radius:0 5px 0 0}
+.factorFoot{padding-top:8px;border-top:1px solid var(--line)}
+.factorFoot strong{font-size:.91rem;font-weight:500}
+.factorFoot .minor{min-height:32px}
+#factors{margin-top:4px;gap:6px}
+#factors button{font-size:.88rem;height:40px}
+.fineScale{margin-top:9px;font-size:.87rem}
+#factorSlider{flex:1;min-width:40px;--pos:30%;margin:0}
+#giveFactor{color:#ff9b7b;border:1px solid #92533f;font-size:.88rem;min-width:98px;height:38px}
+#factorBox p.attention{color:#ff9d7a}
+#result .actions{margin-top:8px}
+#result .actions a{border:1px solid #44464a;height:46px;font-size:.9rem}
+#result #shareBtn{color:#1d1410;background:var(--orange);font-size:1rem}
+#result:not(.phone) #download,#result.phone:has(#shareBtn[hidden]) #original{color:#1d1410;background:var(--orange)}
+#result:not(.phone) .actions #download{flex:1.6}
+#result:not(.phone) #shareBtn{display:none}
+#result .out{overflow:visible}
+#finished{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto;pointer-events:auto;max-height:46dvh}
+#instructions{line-height:1.55}
+@media(max-width:900px){
+  .board{padding:11px;overflow:visible}
+  #selection{gap:5px;margin:0 0 12px;padding:9px 12px 5px}
+  #selection .tip{display:none}
+  #selection button{font-size:.84rem}
+  #editDock{margin-bottom:13px}
+  #bigDock #editDock{margin-bottom:0}
+  .editHint{margin-top:8px;padding:10px 0 0}
+  .editHint:has(+.selection:not([hidden])){margin-bottom:10px}
+  .under{margin:9px 0 0;min-height:38px}
+  #warning{margin-top:6px}
+  #zoom{font-size:.81rem}
+}
+@media(max-width:600px){
+  #zoom{gap:4px;padding:0}
+  .editBtns i{margin:0 8px}
+  #mode button{height:62px;font-size:.87rem}
+  #thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #thumbs button{height:74px}
+  #factorBox{padding:11px 13px max(12px,env(safe-area-inset-bottom))}
+  #factors{gap:4px}
+  #factors button{font-size:.79rem}
+  #factorBox .factorHelp{margin:5px 0 9px}
+  #batch{min-height:37px;padding:0 10px;font-size:.83rem}
+  #dragTip{font-size:.82rem}
+  #grip{width:27px;height:27px}
+  #grip svg{width:22px;height:22px}
+}
+@media(max-width:380px){
+  .previewTop .group{gap:5px}
+  .previewTop h2{font-size:.92rem}
+  #zoom svg{display:none}
+  .editBtns i{margin:0 3px}
+  #batch{padding:0 8px}
+  #batch svg{display:none}
+  #dragTip{font-size:.77rem}
+  #factors button{font-size:.74rem}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #factorBox[open]{display:grid;grid-template-columns:1fr 45%;grid-template-rows:auto 1fr;gap:6px 14px;padding:9px 14px}
+  #factorBox>.line{grid-column:1/-1}
+  #factorBox>.factorHelp{display:none}
+  #factors button{font-size:.74rem}
+  #factorBox .factorFoot{overflow:auto;min-height:0}
+  #full[open]{grid-template-columns:1fr 38%;grid-template-rows:auto 1fr}
+  #full .fullHead{grid-column:1/-1}
+  .fullFoot{min-height:0;overflow:auto}
+  #bigDock .editHint{justify-content:center}
+  #bigDock .editHint span#dragTip,#selection .tip{display:none}
+  #bigDock .selection button{font-size:.76rem}
+}
+#editDock .editHint{border-top:0;border-bottom:1px solid var(--line);padding:10px 0;margin:0}
+#editDock{margin:0}
+#editDock.active{display:flex;flex-direction:column}
+#editDock.active .editHint{order:2}
+#editDock.active #selection{margin-top:11px;margin-bottom:0;gap:6px}
+#selection{padding:10px 14px}
+.factorHeader{display:flex;align-items:center;gap:10px;width:100%;font-size:.94rem}
+#focusTile{width:70px;height:34px;background:#111214;border-radius:4px}
+#scaleValue{width:auto;text-align:left;color:#ff976d;font-size:1.03rem;font-weight:650;white-space:nowrap}
+#unselect{margin-left:auto}
+#singleFactors{width:100%;margin:4px 0 1px;gap:6px}
+#selection #singleFactors button{height:37px;font-size:.86rem;font-family:var(--mono);padding:0}
+#selection>.tip{display:none}
+#selection .sizer button{font-size:1rem}
+#bigDock .editHint{padding-top:5px;border:0}
+#bigDock #editDock.active .editHint{display:none}
+#bigDock #editDock.active #selection{margin:3px 0 0}
+#bigDock #selection{gap:4px;padding:0}
+#bigDock #singleFactors button{height:33px}
+#bigDock .sizer{height:34px}
+#bigDock .factorHeader{height:36px}
+#selection #replace{margin-left:auto}
+#selection #remove{margin-left:12px}
+#selection #replace[hidden]+#remove{margin-left:auto}
+#selection .sizer{justify-content:center}
+#selection .sizer input{height:36px}
+#selection #unselect{margin-left:auto}
+@media(max-width:600px){#editDock.active #selection{padding:9px 10px 5px}#selection #singleFactors button{font-size:.81rem}#singleFactors{gap:4px}#editDock .editHint{margin:0 0 3px}#selection .sizer button{width:32px;height:32px}#selection .sizer{gap:10px}#selection #remove{margin-left:4px}#selection #replace{margin-left:auto}.under{margin:8px 0 12px}}
+@media(max-height:560px) and (orientation:landscape){#bigDock #selection #singleFactors button{font-size:.73rem}#bigDock #selection #singleFactors{gap:3px}#bigDock #selection{padding:0 1px}}
+#singleFactors button{transition:none}#singleFactors button[aria-pressed=true]{background:#4b2d21;color:#ffad8b;border-color:var(--orange)}
 </style>
 </head>
 <body>
@@ -221,7 +381,7 @@ dialog .danger{color:#ff9679}
     <h1><svg class="brand"><use href="#logo"/></svg>片名墙<span class="wordmark">TITLE WALL</span></h1>
     <div class="group">
       <button id="how" title="使用说明" aria-label="使用说明"><svg><use href="#help"/></svg><span>使用说明</span></button>
-      <button class="light" id="export" disabled><svg><use href="#save"/></svg>导出图片</button>
+      <button class="light" id="export" disabled><svg><use href="#save"/></svg>保存图片</button>
     </div>
   </div>
 </header>
@@ -233,26 +393,42 @@ dialog .danger{color:#ff9679}
         <button class="icon" id="undo" title="撤销" aria-label="撤销" disabled><svg><use href="#back"/></svg></button>
         <button class="icon" id="redo" title="重做" aria-label="重做" disabled><svg style="transform:scaleX(-1)"><use href="#back"/></svg></button>
         <i></i>
-        <button class="icon" id="zoom" title="查看大图" aria-label="查看大图"><svg><use href="#expand"/></svg></button>
+        <button id="zoom" title="放大编辑" aria-label="放大编辑"><svg><use href="#expand"/></svg>放大编辑</button>
       </div>
     </div>
     <div class="board" id="board">
-      <div id="art"><canvas id="canvas" aria-label="片名拼图，点选图片可调整"></canvas><div id="mark" hidden></div></div>
+      <div id="art">
+        <canvas id="canvas" aria-label="拖动片名可换位，选中后拖圆点可缩放"></canvas>
+        <div id="mark" hidden><button id="grip" aria-label="拖动调整图片大小"><svg viewBox="0 0 24 24"><path d="M5 12V5h7m0 14h7v-7M6 6l12 12"/></svg></button></div>
+        <div id="targetBox" hidden></div>
+        <div id="ghost" hidden><canvas id="moving"></canvas><b id="where"></b></div>
+      </div>
       <button id="waiting" disabled>正在准备画布…</button>
       <div class="drop">松开以导入片名图</div>
+    </div>
+    <div id="editDock">
+    <div class="editHint"><span id="dragTip">点选调倍数 · 拖动换位</span><button id="batch"><svg><use href="#tune"/></svg><span>批量缩放</span></button></div>
+    <div class="selection" hidden id="selection">
+      <div class="factorHeader"><canvas id="focusTile" width="168" height="76"></canvas><label for="resize">缩放倍数</label><output for="resize" id="scaleValue">1×</output><button id="unselect" class="icon" aria-label="取消选择"><svg><use href="#close"/></svg></button></div>
+      <div id="singleFactors" class="choices">
+        <button data-value="0.5">0.5×</button><button data-value="0.75">0.75×</button><button data-value="1">1×</button><button data-value="1.5">1.5×</button><button data-value="2">2×</button><button data-value="3">3×</button>
+      </div>
+      <div class="sizer">
+        <button id="minus" aria-label="缩小这张图片">−</button>
+        <input type="range" aria-label="缩放倍数" min="50" max="300" step="5" value="100" id="resize">
+        <button id="plus" aria-label="放大这张图片">＋</button>
+      </div>
+      <span class="tip">松手自动排版</span>
+      <button id="starBtn">恢复自动</button>
+      <button id="replace"><svg><use href="#photo"/></svg>替换</button>
+      <button id="remove"><svg><use href="#trash"/></svg>移除</button>
+    </div>
     </div>
     <div class="under">
       <span id="dims"><svg><use href="#screen"/></svg><span id="sizeText">3840 × 2160 px</span></span>
       <button id="shuffle"><svg><use href="#randomize"/></svg>换个布局</button>
       <button class="minor" id="clear" hidden><svg><use href="#trash"/></svg>清空</button>
       <span id="sampleTag">示例可试排</span>
-    </div>
-    <div class="selection" hidden id="selection">
-      <span class="tip">再点一张可互换位置</span>
-      <button id="starBtn"><svg><use href="#star"/></svg><span>突出</span></button>
-      <button id="replace"><svg><use href="#photo"/></svg>替换</button>
-      <button id="remove"><svg><use href="#trash"/></svg>移除</button>
-      <button id="unselect" class="icon" aria-label="取消选择"><svg><use href="#close"/></svg></button>
     </div>
     <div id="warning" hidden></div>
     <div class="note" id="status" role="status"></div>
@@ -267,7 +443,8 @@ dialog .danger{color:#ff9679}
     <div class="control">
       <h3>排版方式</h3>
       <div class="choices layouts" id="mode">
-        <button data-value="mosaic" aria-pressed="true"><svg><use href="#mosaic"/></svg>错落拼接</button>
+        <button data-value="free" aria-pressed="true"><svg viewBox="0 0 26 20"><path fill="currentColor" stroke="none" d="M1 1h6v12H1zM9 1h16v5H9zM9 8h10v11H9zM21 8h4v4h-4zM21 14h4v5h-4zM1 15h6v4H1z"/></svg>大小混排</button>
+        <button data-value="mosaic"><svg><use href="#mosaic"/></svg>错落拼接</button>
         <button data-value="rows" aria-pressed="false"><svg><use href="#rows"/></svg>整齐分行</button>
       </div>
     </div>
@@ -299,9 +476,24 @@ dialog .danger{color:#ff9679}
 <dialog id="guide" aria-labelledby="helpTitle">
   <div class="line"><h2 id="helpTitle">制作片名墙</h2><button class="icon" data-dismiss aria-label="关闭"><svg><use href="#close"/></svg></button></div>
   <h3>从裁好的片名图开始</h3><p>点「导入片名图」，在相册或文件夹里多选。第一次导入会替换全部示例，之后可以继续添加。电脑上也可以把图片拖进页面。</p>
-  <h3>想要紧密交错的效果</h3><p>选择「错落拼接」、16:9、间距 0。点「换个布局」多试几次，用撤销回到喜欢的一版。打开「保持原图比例」后，画布会根据图片微调宽高比。关闭时画幅固定，图片可能轻微拉伸，始终保留完整内容。</p>
-  <h3>调整单张图片</h3><p>点一张再点另一张可以交换位置。选中后还可突出、替换或移除。调整后会重新计算周围图片的尺寸。</p>
-  <h3>保存到相册</h3><p>点「导出图片」，长按生成的图片保存，或用系统分享菜单保存。导出的图片没有水印。浏览器会尝试在本机保存最近一次拼图，清理网站数据或使用无痕模式可能丢失草稿，请及时导出。</p>
+  <h3>点选图片，调整倍数</h3><p>点一张图，在画布下方点倍数或拖滑杆，松手后自动重排。再点另一张就能接着调。以第一次调整前的大小为 1 倍，2 倍以宽高各约两倍为目标，实际尺寸会按空间微调。「批量缩放」可以分组指定倍数。换布局会保留已指定的倍数。</p>
+  <h3>直接拖动调整位置和大小</h3><p>拖到另一张中间交换，靠边松手可插入。拖选框上的橙色圆点能微调大小，邻图跟着补齐，可能有拉伸。间距为 0 时可无缝拼接。开启「保持原图比例」可取消局部拉伸。调倍数或换布局会重新排版，可随时撤销。</p>
+  <h3>放大编辑</h3><p>点「放大编辑」，可以放大画布再操作。点「移动画布」拖到要修改的地方，再点「编辑图片」继续调整。撤销可以找回上一步。</p>
+  <h3>保存到相册</h3><p>点「保存图片」后，长按成图保存，或点「存到相册」打开系统菜单，选择「存储图像」。如果当前浏览器没显示保存选项，试试「打开原图」或「下载文件」。草稿仅保存在当前浏览器，请在切换浏览器前保存成图。</p>
+</dialog>
+<dialog id="factorBox" aria-labelledby="factorTitle">
+  <div class="line"><h2 id="factorTitle">选图设倍数</h2><button class="icon" data-dismiss aria-label="取消设置"><svg><use href="#close"/></svg></button></div>
+  <p class="factorHelp">先选图片，再点倍数。可以分组设置，未选的图片自动补齐。</p>
+  <div id="thumbs"></div>
+  <div class="factorFoot">
+    <div class="line"><strong id="pickedCount" aria-live="polite"></strong><button class="minor" id="unpick">取消选择</button><button class="minor" id="resetFactors">全部恢复自动</button></div>
+    <div class="choices" id="factors">
+      <button data-k="0">自动</button><button data-k="0.5">0.5×</button><button data-k="0.75">0.75×</button><button data-k="1">1×</button><button data-k="1.5">1.5×</button><button data-k="2">2×</button>
+    </div>
+    <div class="fineScale"><label for="factorSlider">自定</label><input id="factorSlider" type="range" min="50" max="300" step="5" value="125"><button id="giveFactor">设为 1.25×</button></div>
+    <p class="factorHelp" id="factorHelp">倍数相对标准大小，实际尺寸会随画布微调。应用后将重新排版。</p>
+    <button class="primary" id="applyFactors">应用并排版</button>
+  </div>
 </dialog>
 <dialog id="customBox" aria-labelledby="ratioTitle">
   <div class="line"><h2 id="ratioTitle">自定义比例</h2><button class="icon" data-dismiss aria-label="关闭"><svg><use href="#close"/></svg></button></div>
@@ -313,17 +505,26 @@ dialog .danger{color:#ff9679}
   <p>这会清除本机保存的拼图草稿，原始照片不受影响。</p>
   <div class="choices"><button data-dismiss>取消</button><button id="confirmClear" class="danger">确认清空</button></div>
 </dialog>
-<dialog id="full" aria-label="查看大图">
-  <button class="icon" data-dismiss aria-label="返回编辑"><svg><use href="#close"/></svg></button>
-  <div id="zoomArea"><img id="large" alt="片名墙预览"></div>
-  <small>轻点图片放大或缩小</small>
+<dialog id="full" aria-label="放大编辑">
+  <div class="fullHead">
+    <button class="icon" id="bigUndo" aria-label="撤销"><svg><use href="#back"/></svg></button>
+    <button class="icon" id="bigRedo" aria-label="重做"><svg style="transform:scaleX(-1)"><use href="#back"/></svg></button>
+    <button id="pan">移动画布</button>
+    <button id="done" data-dismiss>完成</button>
+  </div>
+  <div id="zoomArea"><div id="mat"></div></div>
+  <div class="fullFoot">
+    <div class="zoomBtns"><button id="zoomOut" aria-label="缩小画布">−</button><button id="zoomValue" title="适应屏幕">200%</button><button id="zoomIn" aria-label="放大画布">＋</button></div>
+    <div id="bigDock"></div>
+  </div>
 </dialog>
 <dialog id="result" aria-labelledby="resultTitle">
-  <div class="line"><h2 id="resultTitle">导出图片</h2><button class="icon" data-dismiss aria-label="关闭"><svg><use href="#close"/></svg></button></div>
-  <div class="out"><img id="finished" alt="导出的片名墙"></div>
+  <div class="line"><h2 id="resultTitle">保存图片</h2><button class="icon" data-dismiss aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div class="out"><img id="finished" alt="长按保存高清片名墙"></div>
   <div class="line exportRow"><span id="fileInfo"></span><div id="format" class="choices"><button data-value="png" aria-pressed="true">PNG</button><button data-value="jpeg">JPG</button></div></div>
-  <p id="instructions">手机可长按上方图片，选择保存到相册。</p>
-  <div class="actions"><button id="shareBtn" hidden><svg><use href="#share"/></svg>系统分享</button><a id="download" class="primary"><svg><use href="#save"/></svg>下载图片</a></div>
+  <p id="instructions" role="status">长按上方图片保存到相册。</p>
+  <button id="shareBtn" class="primary" hidden><svg><use href="#share"/></svg><span>存到相册</span></button>
+  <div class="actions"><a id="original" target="_blank" rel="noopener"><svg><use href="#expand"/></svg>打开原图</a><a id="download"><svg><use href="#save"/></svg>下载文件</a></div>
 </dialog>
 <dialog id="pending" aria-label="处理中"><h2 id="task">正在读取图片</h2><progress id="progress" max="100" value="0"></progress><p id="step"></p><button id="cancel">取消</button></dialog>
 <div id="toast" role="status" hidden></div>
@@ -341,9 +542,10 @@ const Wall = (() => {
     for(let i=a.length-1;i>0;i--){let j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}
     return a;
   }
-  function tile(item) {
-    let r=item.r, m=Math.pow(r,.32)*(item.star?2.55:1);
-    return {id:item.id,r,m,w:sqrt(m*r),h:sqrt(m/r),lo:1,hi:1,cost:0};
+  function tile(item,auto=1) {
+    const r=item.r,scale=item.factor||(item.star?1.6:0);
+    const m=Math.pow(r,.32)*(scale||auto)**2;
+    return {id:item.id,r,m,scale,w:sqrt(m*r),h:sqrt(m/r),lo:1,hi:1,cost:0};
   }
   function join(a,b,side){
     const r=side?a.r+b.r:1/(1/a.r+1/b.r), m=a.m+b.m;
@@ -356,7 +558,7 @@ const Wall = (() => {
     const error=abs(log(t.r/target)), range=log(t.hi/t.lo);
     return 4.5*error+35*error*error+1.8*t.cost/t.m+.038*range*range+.19*Math.max(0,-log(t.lo)-.92)**2;
   }
-  function mosaic(tiles,target,rnd) {
+  function mosaic(tiles,target,rnd,loose=false) {
     const n=tiles.length;
     let best,win=Infinity;
     const rounds=n<12?240:n<75?155:n<160?80:n<400?45:20;
@@ -365,6 +567,15 @@ const Wall = (() => {
       const noise=.1+rnd()*.72, attraction=.12+rnd()*.5;
       while(list.length>1){
         const layer=[], len=list.length;
+        if(loose&&len>=6){
+          // Let larger blocks skip a pairing round, so the tree no longer
+          // forces the same number of titles into each half of the wall.
+          const spare=Math.floor(len*(.1+rnd()*.23));
+          const ranks=new Map(list.map(t=>[t,t.m*(.4+rnd())]));
+          list.sort((a,b)=>ranks.get(a)-ranks.get(b));
+          for(let k=0;k<spare;k++)layer.push(list.pop());
+          list=shuffle(list,rnd);
+        }
         while(list.length>1){
           let a=list.pop(), low=Infinity, pick=0, side;
           const count=Math.min(list.length,18);
@@ -450,44 +661,555 @@ const Wall = (() => {
     }
     return best;
   }
-  function build(items,target,seed,mode){
+  function build(items,target,seed,mode,natural=false){
     if(!items.length)return null;
-    return (mode==='rows'?rows:mosaic)(items.map(tile),target,random(seed));
+    const rnd=random(seed),loose=mode==='free',chosen=items.some(i=>i.factor||i.star);
+    const tiles=items.map(i=>{
+      const x=loose?rnd():.5;
+      return tile(i,x<.22?.66:x<.4?.84:x<.78?1:x<.93?1.28:1.63);
+    });
+    if(chosen){
+      const total=tiles.reduce((s,t)=>s+t.m,0);
+      const goals=tiles.map((t,i)=>t.scale?(items[i].baseArea?t.scale*t.scale*items[i].baseArea:t.m/total):0);
+      const demand=goals.reduce((a,b)=>a+b,0);
+      const pool=tiles.filter(t=>!t.scale).reduce((s,t)=>s+t.m,0);
+      // Keep space for unselected titles even if several requested sizes
+      // would together be larger than the entire canvas.
+      const reserved=pool?Math.min(demand,1-.28*pool/total):1;
+      tiles.forEach((t,i)=>{
+        t.m=total*(t.scale?goals[i]*reserved/demand:t.m*(1-reserved)/pool);
+        t.w=sqrt(t.m*t.r);t.h=sqrt(t.m/t.r);
+      });
+    }
+    const root=(mode==='rows'?rows:mosaic)(tiles,target,rnd,loose||chosen);
+    if(natural||!chosen)return root;
+    let adjusted=balance(root);
+    const pins=tiles.filter(t=>t.scale).sort((a,b)=>a.m-b.m);
+    if(pins.length<80&&items.length>2){
+      for(let pass=0;pass<2;pass++)for(const t of pins){
+        const area=areas(adjusted).get(t.id);
+        const multiplier=sqrt(t.m/root.m/area);
+        if(abs(multiplier-1)>.006){
+          const plan=resizePlan(adjusted,t.id);
+          adjusted=plan.apply(Math.max(.7,Math.min(1.36,multiplier)));
+        }
+      }
+    }
+    return adjusted;
   }
+  function areas(root){
+    const map=new Map();
+    function measure(t,a){
+      if(!t.a){map.set(t.id,a);return}
+      const p=fraction(t);measure(t.a,a*p);measure(t.b,a*(1-p));
+    }
+    measure(root,1);return map;
+  }
+  // Keep the area ratio of the chosen tiles close to the square of their
+  // requested linear scales. Unmarked neighbors take up the remaining area.
+  function balance(root){
+    const info=new Map();
+    function weigh(t,area){
+      if(!t.a){
+        const wish=t.scale?t.m/root.m:area;
+        const weight=t.scale?wish:Math.sqrt(wish*t.m/root.m);
+        info.set(t,weight);return weight;
+      }
+      const f=t.side?t.a.r/t.r:t.r/t.a.r;
+      const m=weigh(t.a,area*f)+weigh(t.b,area*(1-f));
+      info.set(t,m);return m;
+    }
+    weigh(root,1);
+    function adjust(t){
+      if(!t.a)return t;
+      const original=t.side?t.a.r/t.r:t.r/t.a.r;
+      const wanted=info.get(t.a)/info.get(t);
+      const shift=log(wanted/(1-wanted))-log(original/(1-original));
+      const change=Math.max(-.32,Math.min(.32,shift*.86));
+      const cut=1/(1+(1/original-1)*Math.exp(-change));
+      return {...t,cut,a:adjust(t.a),b:adjust(t.b)};
+    }
+    return adjust(root);
+  }
+  // A manual cut overrides the natural split without changing the source images.
+  function fraction(t){return t.cut??(t.side?t.a.r/t.r:t.r/t.a.r)}
+  function rewrite(t,leaf,reset=false){
+    if(!t.a)return leaf(t);
+    const a=rewrite(t.a,leaf,reset),b=rewrite(t.b,leaf,reset);
+    if(!a||!b)return a||b;
+    if(t.a===a&&t.b===b&&!reset)return t;
+    const out=join(a,b,t.side);
+    if(!reset&&t.cut!=null)out.cut=t.cut;
+    return out;
+  }
+  function restore(t){return rewrite(t,x=>x,true)}
+  function replace(t,id,item){return rewrite(t,x=>x.id!==id?x:item?tile(item):null)}
   function swap(t,id1,id2,items){
     const a=tile(items.find(i=>i.id===id1)), b=tile(items.find(i=>i.id===id2));
-    function edit(t){
-      if(!t.a)return t.id===id1?b:t.id===id2?a:t;
-      return join(edit(t.a),edit(t.b),t.side);
+    return rewrite(t,x=>x.id===id1?b:x.id===id2?a:x);
+  }
+  function insert(root,item,into,edge){
+    if(item.id===into)return root;
+    const shorter=replace(root,item.id,null),toStart=edge==='left'||edge==='top';
+    const horizontal=edge==='left'||edge==='right';
+    return rewrite(shorter,x=>{
+      if(x.id!==into)return x;
+      const moved=tile(item);
+      return toStart?join(moved,x,horizontal):join(x,moved,horizontal);
+    });
+  }
+  // Along either axis the leaf and its siblings on the path to the root
+  // partition the full span. Move one corner while holding the opposite
+  // corner steady. Give nearer siblings more of the size adjustment.
+  function resizePlan(root,id){
+    const path=[];
+    function walk(t,w,h){
+      if(!t.a)return t.id===id?[w,h]:null;
+      const axis=t.side?0:1,cut=fraction(t);
+      for(const first of [true,false]){
+        const k=first?cut:1-cut,other=first?t.b:t.a;
+        path.push({t,axis,first,other,len:(axis?h:w)*(1-k)});
+        const size=walk(first?t.a:t.b,axis?w:w*k,axis?h*k:h);
+        if(size)return size;
+        path.pop();
+      }
     }
-    return edit(t);
+    const wh=walk(root,1,1);
+    if(!wh||!path.length)return null;
+    function minimum(t,axis){
+      if(!t.a)return .021;
+      const a=minimum(t.a,axis),b=minimum(t.b,axis),k=fraction(t);
+      return (t.side?0:1)===axis?Math.max(a/k,b/(1-k)):Math.max(a,b);
+    }
+    const steps=path.reverse();
+    let lo=.38,hi=3;
+    const sides=[0,1].map(axis=>{
+      const same=steps.filter(p=>p.axis===axis);
+      if(!same.length)return 0;
+      const first=same[0].first;
+      let room=0;
+      const neighbors=same.filter(p=>p.first===first);
+      neighbors.forEach((p,i)=>{
+        p.room=Math.max(0,p.len-Math.max(p.len*.39,minimum(p.other,axis)));
+        p.priority=p.len*Math.pow(.32,i);
+        room+=p.room;
+      });
+      lo=Math.max(lo,Math.min(1,.021/wh[axis]));
+      hi=Math.min(hi,1+room/wh[axis]);
+      return first?1:-1;
+    });
+    function apply(value){
+      const scale=Math.min(hi,Math.max(lo,value));
+      if(Math.abs(scale-1)<.00001)return root;
+      const lens=steps.map(p=>p.len);
+      for(let axis=0;axis<2;axis++){
+        let delta=(scale-1)*wh[axis];
+        let pool=steps.map((p,i)=>({p,i})).filter(({p})=>p.axis===axis&&p.priority);
+        while(pool.length&&Math.abs(delta)>1e-9){
+          const sum=pool.reduce((s,{p})=>s+p.priority,0),before=delta;
+          let next=[];
+          for(const {p,i} of pool){
+            const d=Math.min(before*p.priority/sum,lens[i]-p.len+p.room);
+            lens[i]-=d;delta-=d;
+            if(lens[i]>p.len-p.room+1e-9)next.push({p,i});
+          }
+          if(next.length===pool.length)break;
+          pool=next;
+        }
+      }
+      const size=wh.map((v,i)=>sides[i]?v*scale:v);
+      let child=steps[0].first?steps[0].t.a:steps[0].t.b;
+      for(let i=0;i<steps.length;i++){
+        const {axis,t,first}=steps[i],v=size[axis];
+        size[axis]+=lens[i];
+        child={...t,[first?'a':'b']:child,cut:(first?v:lens[i])/size[axis]};
+      }
+      return child;
+    }
+    return {apply,lo,hi,sides};
   }
   function boxes(root,W,H){
     let result=[];
+    const min=new Map();
+    function measure(t){
+      if(!t.a)return [1,1];
+      const a=measure(t.a),b=measure(t.b);
+      const m=t.side?[a[0]+b[0],Math.max(a[1],b[1])]:[Math.max(a[0],b[0]),a[1]+b[1]];
+      min.set(t,m);return m;
+    }
+    measure(root);
     function visit(t,x,y,w,h){
       if(!t.a){result.push({id:t.id,x,y,w,h});return}
+      const a=min.get(t.a)||[1,1],b=min.get(t.b)||[1,1];
       if(t.side){
-        const cut=Math.max(1,Math.min(w-1,Math.round(w*t.a.r/t.r)));
+        const cut=Math.max(a[0],Math.min(w-b[0],Math.round(w*fraction(t))));
         visit(t.a,x,y,cut,h);visit(t.b,x+cut,y,w-cut,h);
       }else{
-        const cut=Math.max(1,Math.min(h-1,Math.round(h*t.r/t.a.r)));
+        const cut=Math.max(a[1],Math.min(h-b[1],Math.round(h*fraction(t))));
         visit(t.a,x,y,w,cut);visit(t.b,x,y+cut,w,h-cut);
       }
     }
     visit(root,0,0,W,H);
     return result;
   }
-  return {build,boxes,swap};
+  return {build,boxes,swap,insert,replace,restore,resizePlan,areas};
 })();
+</script>
+<script>/* Touch, pen and mouse use the same surface in both sizes. No touch events
+   are intercepted outside the actual editor. */
+let factorSlide=null, gesture=null,resizeCtl=null,liveSize=null,frameId=0,bigScale=2,panMode=false;
+function syncHandles(b){
+  $('dragTip').textContent=b?'松手自动重排':'点选调倍数 · 拖动换位';
+  $('editDock').classList.toggle('active',!!b);
+  if(!b){resizeCtl=null;return}
+  if(!resizeCtl||resizeCtl.id!==sel||resizeCtl.last!==state.root){
+    resizeCtl={id:sel,plan:Wall.resizePlan(state.root,sel),value:1,base:state,last:state.root};
+  }
+  const {plan}=resizeCtl;
+  $('grip').hidden=$('resize').parentElement.hidden=$('singleFactors').hidden=!plan;
+  if(!plan)return;
+  const item=state.items.find(it=>it.id===sel);
+  const multiple=item.factor||(item.star?1.6:1);
+  if(!factorSlide)syncMultiplier(liveSize?resizeCtl.value*multiple:multiple);
+  const [x,y]=plan.sides;
+  const grip=$('grip');
+  grip.style.left=(x===0?50:x>0?100:0)+'%';
+  grip.style.top=(y===0?50:y>0?100:0)+'%';
+  grip.style.setProperty('--angle',(x&&y?x*y>0?0:90:x?-45:45)+'deg');
+  grip.style.cursor=x&&y?x*y>0?'nwse-resize':'nesw-resize':x?'ew-resize':'ns-resize';
+}
+function syncMultiplier(value){
+  const factor=Number(value.toFixed(2));
+  const r=$('resize');r.value=Math.round(factor*100);
+  r.style.setProperty('--pos',(+r.value-50)/2.5+'%');
+  $('scaleValue').textContent=factor+'×';
+  r.setAttribute('aria-valuetext',factor+' 倍');
+  $('minus').disabled=factor<=.5;$('plus').disabled=factor>=3;
+  choose('singleFactors',factor);
+}
+function applyOne(value){
+  if(!sel||state.items.length<2||gesture)return;
+  const id=sel,it=state.items.find(i=>i.id===id);
+  if(!it)return;
+  if((it.factor||0)===value&&!it.star&&!state.manual){syncMultiplier(value||1);return}
+  const updated=withFactors(new Map([[id,value]]));
+  commit({items:updated,mode:state.mode==='rows'?'free':state.mode},true,true);
+  sel=id;updateSelection();
+  if($('full').open)zoomAt(bigScale);
+}
+function endFactorSlide(){
+  if(!factorSlide)return;
+  const {id,value}=factorSlide;
+  factorSlide=null;
+  if(id===sel)applyOne(value);
+}
+function startSize(){
+  if(!resizeCtl?.plan||liveSize)return;
+  const it=state.items.find(i=>i.id===sel);
+  const multiple=it.factor||(it.star?1.6:1);
+  liveSize={old:state,previous:resizeCtl.value,multiple};
+}
+function setSize(value){
+  startSize();if(!liveSize)return;
+  const c=resizeCtl,{plan,base}=c;
+  c.value=Math.min(3/liveSize.multiple,plan.hi,Math.max(.5/liveSize.multiple,plan.lo,value));
+  if(Math.abs(c.value-1)<.004)c.value=1;
+  c.last=plan.apply(c.value);
+  const fixed=base.natural?base.root.r:base.fixed;
+  state=c.value===1?base:{...base,root:c.last,manual:true,natural:false,fixed};
+  if(!frameId)frameId=requestAnimationFrame(()=>{
+    frameId=0;
+    if(liveSize){paintPreview(true);updateSelection()}
+  });
+}
+function endSize(abort=false){
+  if(!liveSize)return;
+  if(frameId)cancelAnimationFrame(frameId);
+  frameId=0;
+  const {old,previous,multiple}=liveSize;liveSize=null;
+  if(abort||Math.abs(previous-resizeCtl.value)<.0001){
+    state=old;resizeCtl.last=old.root;resizeCtl.value=previous;
+  }else{
+    const before=Wall.areas(old.root).get(sel);
+    const after=Wall.areas(state.root).get(sel);
+    const factor=Number((multiple*Math.sqrt(after/before)).toFixed(2));
+    const items=old.items.map(i=>i.id===sel?{...i,star:false,factor,
+      baseArea:i.baseArea||before/(multiple*multiple)}:i);
+    state={...state,items};
+    resizeCtl=null;
+    undo.push(old);if(undo.length>20)undo.shift();redo=[];persist();
+  }
+  draw();
+}
+function clientRect(box){
+  const c=$('canvas'),r=c.getBoundingClientRect();
+  return {x:r.left+box.x*r.width/c.width,y:r.top+box.y*r.height/c.height,
+          w:box.w*r.width/c.width,h:box.h*r.height/c.height};
+}
+function locate(x,y){
+  const el=$('canvas'),r=el.getBoundingClientRect();
+  x=(x-r.left)*el.width/r.width;y=(y-r.top)*el.height/r.height;
+  return rects.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);
+}
+function moveTo(from,to,edge){
+  const item=state.items.find(i=>i.id===from);
+  const root=edge?Wall.insert(state.root,item,to,edge):Wall.swap(state.root,from,to,state.items);
+  const natural=state.natural||(!state.manual&&Math.abs(Math.log(root.r/target(state.ratio)))>.045);
+  commit({root:natural?Wall.restore(root):root,natural});
+}
+function pickTile(b){
+  if(!b||sel===b.id)sel=null;
+  else sel=b.id;
+  updateSelection();
+  if($('full').open&&sel)zoomAt(bigScale);
+}
+function startGhost(g){
+  const b=g.box,img=state.items.find(i=>i.id===b.id).pic,c=$('moving');
+  const r=clientRect(b),k=Math.min(126/r.w,78/r.h);
+  c.width=Math.max(2,Math.round(r.w*k*2));c.height=Math.max(2,Math.round(r.h*k*2));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  c.style.width=c.width/2+'px';c.style.height=c.height/2+'px';
+  $('ghost').hidden=false;$('mark').hidden=true;$('art').classList.add('dragging');
+}
+function showDrop(g,x,y){
+  const r=$('art').getBoundingClientRect(),ghost=$('ghost');
+  ghost.style.left=(x-r.left)+'px';
+  const visibleTop=$('full').open?$('zoomArea').getBoundingClientRect().top:0;
+  ghost.style.top=(y-r.top+(y-visibleTop<118?40:-40))+'px';
+  ghost.classList.toggle('below',y-visibleTop<118);
+  let b=locate(x,y);
+  if(b?.id===g.box.id)b=null;
+  g.dest=b;g.edge=null;
+  $('targetBox').hidden=!b;
+  if(!b){$('where').textContent='拖到目标图片';return}
+  let {x:l,y:t,w,h}=clientRect(b);
+  const dx=(x-l)/w,dy=(y-t)/h;
+  const zones=[['left',dx,w],['right',1-dx,w],['top',dy,h],['bottom',1-dy,h]]
+    .filter(z=>z[2]>=32&&z[1]<.23).sort((a,b)=>a[1]-b[1]);
+  g.edge=zones[0]?.[0]||null;
+  if(g.edge==='right'){l+=w*.5;w*=.5}
+  if(g.edge==='left')w*=.5;
+  if(g.edge==='bottom'){t+=h*.5;h*=.5}
+  if(g.edge==='top')h*=.5;
+  Object.assign($('targetBox').style,{left:(l-r.left)+'px',top:(t-r.top)+'px',width:w+'px',height:h+'px'});
+  $('where').textContent=({left:'插到左侧',right:'插到右侧',top:'插到上方',bottom:'插到下方'})[g.edge]||'交换位置';
+}
+function pointerDown(e){
+  if(!ready||busy||gesture||!e.isPrimary||e.button!==0||liveSize)return;
+  const x=e.clientX,y=e.clientY;
+  const grip=e.target.closest('#grip'),b=grip?rects.find(v=>v.id===sel):locate(x,y);
+  let type=panMode?'pan':grip?'resize':'pick';
+  if(!b&&type!=='pan')return;
+  const a=$('zoomArea');
+  const g=gesture={id:e.pointerId,type,box:b,x,y,scrollX:a.scrollLeft,scrollY:a.scrollTop};
+  if(type==='resize'){
+    const {w,h}=clientRect(b);
+    const [sx,sy]=resizeCtl.plan.sides;
+    g.hx=sx*w;g.hy=sy*h;g.v=resizeCtl.value;startSize();
+  }
+  if(e.cancelable)e.preventDefault();
+  try{$('art').setPointerCapture(e.pointerId)}catch{}
+}
+function pointerMove(e){
+  const g=gesture;if(!g||e.pointerId!==g.id)return;
+  const x=e.clientX,y=e.clientY,dx=x-g.x,dy=y-g.y;
+  if(g.type==='pan'){
+    $('zoomArea').scrollTo(g.scrollX-dx,g.scrollY-dy);return;
+  }
+  if(g.type==='resize'){
+    // Project the finger movement onto the current corner diagonal.
+    const f=(dx*g.hx+dy*g.hy)/Math.max(1,g.hx*g.hx+g.hy*g.hy);
+    setSize(g.v*(1+f));return;
+  }
+  if(g.type==='pick'&&Math.hypot(dx,dy)>(e.pointerType==='mouse'?4:7)&&state.items.length>1){
+    g.type='move';startGhost(g);
+  }
+  if(g.type==='move')showDrop(g,x,y);
+}
+function finishGesture(e,abort=false){
+  const g=gesture;if(!g||e&&e.pointerId!==g.id)return;
+  if(!abort&&e&&g.type!=='pan')pointerMove(e);
+  gesture=null;
+  $('ghost').hidden=$('targetBox').hidden=true;$('art').classList.remove('dragging');
+  if($('art').hasPointerCapture?.(g.id))$('art').releasePointerCapture(g.id);
+  if(g.type==='resize'){endSize(abort);return}
+  if(!abort&&g.type==='pick')pickTile(g.box);
+  else if(!abort&&g.type==='move'&&g.dest){
+    moveTo(g.box.id,g.dest.id,g.edge);
+    sel=g.box.id;updateSelection();
+  }else updateSelection();
+}
+function togglePan(on){
+  panMode=on;
+  $('art').classList.toggle('panning',on);
+  $('pan').textContent=on?'编辑图片':'移动画布';
+  $('pan').setAttribute('aria-pressed',String(on));
+  $('dragTip').textContent=on?'单指拖动画布':'点选调倍数 · 拖动换位';
+}
+function bigFit(){
+  const area=$('zoomArea'),mat=$('mat'),art=$('art'),[w,h]=size(state);
+  const width=Math.max(24,Math.min(area.clientWidth-32,(area.clientHeight-32)*w/h))*bigScale;
+  Object.assign(art.style,{width:width+'px',height:width*h/w+'px',aspectRatio:w+' / '+h});
+  mat.style.width=(width+36)+'px';mat.style.height=(width*h/w+36)+'px';
+  $('zoomValue').textContent=Math.round(bigScale*100)+'%';
+  $('zoomOut').disabled=bigScale<=1;$('zoomIn').disabled=bigScale>=5;
+}
+function zoomAt(k,opening=false){
+  const area=$('zoomArea'),art=$('art'),c=art.getBoundingClientRect(),r=area.getBoundingClientRect();
+  let x=(r.left+r.width/2-c.left)/c.width,y=(r.top+r.height/2-c.top)/c.height;
+  const b=rects.find(b=>b.id===sel);
+  if(opening){x=.5;y=.5}
+  if(b){x=(b.x+b.w*.5)/$('canvas').width;y=(b.y+b.h*.5)/$('canvas').height}
+  bigScale=Math.min(5,Math.max(1,k));bigFit();
+  area.scrollTo(18+x*art.offsetWidth-area.clientWidth/2,18+y*art.offsetHeight-area.clientHeight/2);
+}
+function showEditor(){
+  $('board').style.height=$('board').offsetHeight+'px';
+  $('mat').append($('art'));$('bigDock').append($('editDock'));$('full').append($('toast'));
+  showDialog('full');togglePan(false);zoomAt(innerWidth<=700?2.5:1.5,true);
+  updateSelection();
+}
+function hideEditor(){
+  finishGesture(null,true);endSize();togglePan(false);
+  document.body.append($('toast'));
+  $('board').prepend($('art'));$('board').style.height='';$('art').style.height='';
+  document.querySelector('.under').before($('editDock'));fit();updateSelection();
+}
+function bindEditor(){
+  const art=$('art');
+  art.addEventListener('pointerdown',pointerDown);
+  window.addEventListener('pointermove',pointerMove);
+  window.addEventListener('pointerup',e=>finishGesture(e));
+  window.addEventListener('pointercancel',e=>finishGesture(e,true));
+  art.addEventListener('lostpointercapture',e=>finishGesture(e,true));
+  art.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('blur',()=>{finishGesture(null,true);endSize()});
+  $('resize').oninput=e=>{
+    const value=+e.target.value/100;
+    factorSlide={id:sel,value};syncMultiplier(value);
+  };
+  $('resize').onchange=endFactorSlide;
+  $('resize').onblur=endFactorSlide;
+  $('resize').onpointerup=()=>setTimeout(endFactorSlide,0);
+  $('resize').onpointercancel=()=>{factorSlide=null;updateSelection()};
+  $('singleFactors').onclick=e=>{
+    const b=e.target.closest('[data-value]');
+    if(b)applyOne(+b.dataset.value);
+  };
+  function bump(delta){
+    const it=state.items.find(i=>i.id===sel);
+    if(it)applyOne(Math.max(.5,Math.min(3,+((it.factor||(it.star?1.6:1))+delta).toFixed(2))));
+  }
+  $('minus').onclick=()=>bump(-.1);$('plus').onclick=()=>bump(.1);
+  $('zoom').onclick=showEditor;
+  $('full').onclose=hideEditor;
+  $('pan').onclick=()=>{sel=null;updateSelection();togglePan(!panMode)};
+  $('zoomIn').onclick=()=>zoomAt(bigScale+.5);
+  $('zoomOut').onclick=()=>zoomAt(bigScale-.5);
+  $('zoomValue').onclick=()=>zoomAt(bigScale===1?2.5:1);
+  $('bigUndo').onclick=()=>historyStep(undo,redo);
+  $('bigRedo').onclick=()=>historyStep(redo,undo);
+}
+
+
+function withFactors(incoming){
+  const areas=Wall.areas(state.root);
+  return state.items.map(i=>{
+    const factor=incoming.get(i.id);
+    if(factor==null)return i;
+    const baseArea=factor?(i.baseArea||areas.get(i.id)/(i.star?2.56:1)):0;
+    return {...i,factor,star:false,baseArea};
+  });
+}
+function bindFactors(){
+  let current,selected,buttons;
+  const base=item=>item.factor||(item.star?1.6:0);
+  const hint=$('factorHelp');
+  const defaultHint='以调整前为 1 倍，实际尺寸随画布微调。应用后将重新排版。';
+  function reflect(){
+    const n=selected.size;
+    const assigned=[...current.values()].filter(Boolean).length;
+    for(const [id,btn] of buttons){
+      const value=current.get(id);
+      btn.setAttribute('aria-pressed',String(selected.has(id)));
+      btn.lastChild.textContent=value?value+'×':'';
+      btn.lastChild.hidden=!value;
+    }
+    $('unpick').hidden=!n;$('resetFactors').hidden=!!n;
+    $('pickedCount').textContent=n?'已选 '+n+' 张，请点倍数':'已指定 '+assigned+' 张';
+    $('giveFactor').disabled=!n;
+    $('factors').querySelectorAll('button').forEach(b=>b.disabled=!n);
+    hint.classList.remove('attention');
+    hint.textContent=state.mode==='rows'?'设置倍数后将切换到「大小混排」，每张图片按画布空间调整。':defaultHint;
+  }
+  function assign(value){
+    if(!selected.size)return;
+    const n=selected.size;
+    for(const id of selected)current.set(id,value);
+    selected.clear();reflect();
+    hint.textContent=n+' 张已设为'+(value?' '+value+'×':'自动')+'。可继续选下一组，或应用排版。';
+  }
+  $('batch').onclick=()=>{
+    if(!ready||!state.root)return;
+    endSize();
+    const map=new Map(state.items.map(i=>[i.id,i]));
+    current=new Map(state.items.map(i=>[i.id,base(i)]));
+    selected=new Set(sel?[sel]:[]);buttons=new Map();
+    const gallery=$('thumbs');gallery.replaceChildren();
+    const ordered=rects.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
+    for(const {id} of ordered){
+      const it=map.get(id),button=document.createElement('button'),c=document.createElement('canvas');
+      button.setAttribute('aria-label',it.name);
+      const w=c.width=Math.round(Math.min(270,142*it.r))||1,h=c.height=Math.round(w/it.r)||1;
+      c.getContext('2d').drawImage(it.pic,0,0,w,h);
+      button.append(c,document.createElement('span'),document.createElement('b'));
+      button.onclick=()=>{if(selected.has(id))selected.delete(id);else selected.add(id);reflect()};
+      buttons.set(id,button);gallery.append(button);
+    }
+    reflect();showDialog('factorBox');gallery.scrollTop=0;
+    if(sel)buttons.get(sel)?.scrollIntoView({block:'center'});
+  };
+  $('factorBox').onclose=()=>{
+    $('thumbs').replaceChildren();current=selected=buttons=null;
+  };
+  $('resetFactors').onclick=()=>{
+    current.forEach((_,id)=>current.set(id,0));selected.clear();reflect();
+  };
+  $('unpick').onclick=()=>{selected.clear();reflect()};
+  $('factors').onclick=e=>{
+    const btn=e.target.closest('[data-k]');
+    if(btn)assign(Number(btn.dataset.k));
+  };
+  $('factorSlider').oninput=e=>{
+    e.target.style.setProperty('--pos',(+e.target.value-50)/2.5+'%');
+    $('giveFactor').textContent='设为 '+(+e.target.value/100)+'×';
+  };
+  $('giveFactor').onclick=()=>assign(+$('factorSlider').value/100);
+  $('applyFactors').onclick=()=>{
+    if(selected.size){
+      hint.textContent='请先为选中的图片指定倍数，或点「取消选择」。';
+      hint.classList.add('attention');return;
+    }
+    const changed=state.items.some(it=>base(it)!==current.get(it.id));
+    if(changed){
+      const items=withFactors(current);
+      const mode=state.mode==='rows'?'free':state.mode;
+      commit({items,mode},true,true);
+      if($('full').open){togglePan(false);zoomAt(1,true)}
+    }
+    $('factorBox').close();
+  };
+}
 </script>
 <script>'use strict';
 const $=id=>document.getElementById(id), tick=()=>new Promise(r=>setTimeout(r,0));
 const newSeed=()=>Math.floor(Math.random()*2147483646)+1;
 const presets=['16:9','4:3','1:1','3:4','9:16'];
 const target=ratio=>{const [w,h]=ratio.split(':').map(Number);return w/h};
-const fresh=()=>({mode:'mosaic',ratio:'16:9',seed:2015,natural:false,gap:0,color:'#161616',quality:3840,items:[],demo:true,root:null});
+const fresh=()=>({mode:'free',ratio:'16:9',seed:2015,natural:false,gap:0,color:'#161616',quality:3840,items:[],demo:true,root:null});
 let state=fresh(),sample=[],undo=[],redo=[],sel=null,rects=[],cancelled=false,busy=false,ready=false;
-let storage,queue=Promise.resolve(),toastTimer,lastUrl='',shareFile=null,format='png';
+const touchPhone=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
+let storage,queue=Promise.resolve(),toastTimer,lastUrl='',shareFile=null,format=touchPhone?'jpeg':'png';
 let savedItems=null,beforeSlide=null;
 function toast(text){
   clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;
@@ -516,7 +1238,10 @@ function persist(){
   const snapshot=state;
   queue=queue.then(async()=>{
     const {items,...settings}=snapshot;
-    const same=items===savedItems;
+    const same=items===savedItems||(items.length===savedItems?.length&&
+      items.every((it,i)=>it.id===savedItems[i].id&&it.file===savedItems[i].file));
+    // A change in size need not rewrite the original photo bytes.
+    settings.adjustments=items.map(({id,star,factor,baseArea})=>({id,star,factor,baseArea}));
     let records;
     if(!same&&!snapshot.demo){
       // Persist byte buffers, since some WebKit stores reject File objects.
@@ -573,7 +1298,7 @@ async function readItem(file,cap,meta){
     pic.width=Math.max(1,Math.round(w*scale));pic.height=Math.max(1,Math.round(h*scale));
     const g=pic.getContext('2d');g.imageSmoothingQuality='high';
     g.drawImage(img,0,0,pic.width,pic.height);
-    return {id:meta?.id||('i'+newSeed()+'_'+newSeed()),r:w/h,star:meta?.star||false,name:file.name,file,pic};
+    return {id:meta?.id||('i'+newSeed()+'_'+newSeed()),r:w/h,star:meta?.star||false,factor:meta?.factor||0,baseArea:meta?.baseArea||0,name:file.name,file,pic};
   });
 }
 async function readMany(files,base=0,metas=null){
@@ -587,12 +1312,15 @@ async function readMany(files,base=0,metas=null){
   return {items,failures};
 }
 function rebuild(s,protect=false){
-  const root=Wall.build(s.items,target(s.ratio),s.seed,s.mode);
-  if(protect&&root&&Math.abs(Math.log(root.r/target(s.ratio)))>.045)s.natural=true;
-  return {...s,root};
+  let root=Wall.build(s.items,target(s.ratio),s.seed,s.mode,s.natural);
+  if(protect&&root&&!s.natural&&!s.items.some(i=>i.factor)&&Math.abs(Math.log(root.r/target(s.ratio)))>.045){
+    s.natural=true;root=Wall.restore(root);
+  }
+  return {...s,root,manual:false,fixed:undefined};
 }
 function commit(patch,arrange=false,protect=false){
-  if(!ready)return;
+  if(!ready||gesture)return;
+  endSize();
   const old=state;
   let next={...state,...patch};
   if(arrange)next=rebuild(next,protect);
@@ -601,7 +1329,8 @@ function commit(patch,arrange=false,protect=false){
   draw();persist();
 }
 function historyStep(from,to){
-  if(!from.length||busy||!ready)return;
+  if(!from.length||busy||!ready||gesture)return;
+  endSize();
   to.push(state);state=from.pop();sel=null;draw();persist();
 }
 function choose(id,val){
@@ -613,7 +1342,7 @@ function choices(id,fn){
   });
 }
 function size(s){
-  const ratio=s.natural?s.root.r:target(s.ratio),q=s.quality;
+  const ratio=s.natural?s.root.r:(s.fixed||target(s.ratio)),q=s.quality;
   return ratio>=1?[q,Math.max(1,Math.round(q/ratio))]:[Math.max(1,Math.round(q*ratio)),q];
 }
 function boxesFor(s,w,h){
@@ -637,7 +1366,8 @@ function paint(g,pic,b){
   }else g.drawImage(pic,b.x,b.y,b.w,b.h);
 }
 function background(c,w,h){
-  c.width=w;c.height=h;
+  if(c.width!==w)c.width=w;
+  if(c.height!==h)c.height=h;
   const g=c.getContext('2d',{alpha:false});
   if(!g)throw Error('canvas');
   g.fillStyle=state.color;g.fillRect(0,0,w,h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
@@ -646,26 +1376,45 @@ function background(c,w,h){
 function updateSelection(){
   const b=rects.find(i=>i.id===sel);
   $('mark').hidden=$('selection').hidden=!b;
+  syncHandles(b);
   if(!b)return;
   const f=state.items.find(i=>i.id===sel);
-  $('starBtn').classList.toggle('active',!!f.star);
-  $('starBtn').querySelector('span').textContent=f.star?'取消突出':'突出';
-  $('selection').querySelector('.tip').textContent=state.items.length>1?'再点一张可互换位置':'已选中图片';
+  const thumb=$('focusTile');
+  if(thumb.dataset.item!==sel){
+    thumb.dataset.item=sel;
+    const g=thumb.getContext('2d'),w=Math.min(thumb.width,thumb.height*f.r),h=w/f.r;
+    g.clearRect(0,0,thumb.width,thumb.height);
+    g.drawImage(f.pic,(thumb.width-w)/2,(thumb.height-h)/2,w,h);
+  }
+  $('selection').querySelector('.tip').textContent=state.items.length>1?'拖到中间交换，靠边插入':'已选中图片';
   $('replace').hidden=state.demo;$('remove').disabled=state.items.length<2;
-  $('starBtn').disabled=state.items.length<2;
+  $('starBtn').disabled=!(f.factor||f.star);
   const sx=100/$('canvas').width,sy=100/$('canvas').height;
   Object.assign($('mark').style,{left:b.x*sx+'%',top:b.y*sy+'%',width:b.w*sx+'%',height:b.h*sy+'%'});
 }
 function fit(){
   if(!state.root)return;
+  if($('full').open){bigFit();return}
   const [w,h]=size(state),r=w/h;
   const narrow=window.innerWidth<=900;
   const limit=narrow?Math.max(340,Math.min(window.innerHeight*.57,660)):Math.max(460,window.innerHeight*.68);
   $('art').style.width='min(100%, '+Math.max(1,Math.round(limit*r))+'px)';
   $('art').style.aspectRatio=w+' / '+h;
 }
+function paintPreview(live=false){
+  const s=state,[w,h]=size(s),scale=Math.min(1,2100/Math.max(w,h));
+
+  const c=$('canvas'),g=background(c,Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
+  if(live)g.imageSmoothingQuality='low';
+  rects=boxesFor(s,c.width,c.height);
+  const map=new Map(s.items.map(i=>[i.id,i]));
+  for(const b of rects)paint(g,map.get(b.id).pic,b);
+}
 function draw(){
   const hasImage=!!state.root;
+  $('batch').disabled=!hasImage||state.items.length<2;
+  const n=state.items.filter(i=>i.factor||i.star).length;
+  $('batch').querySelector('span').textContent='批量缩放'+(n?' · '+n:'');
   $('waiting').hidden=hasImage;
   $('art').style.visibility=hasImage?'visible':'hidden';
   $('export').disabled=$('zoom').disabled=!hasImage;
@@ -677,18 +1426,14 @@ function draw(){
     rects=[];
     return;
   }
-  const s=state,[w,h]=size(s),scale=Math.min(1,2100/Math.max(w,h));
-  fit();
-  const c=$('canvas'),g=background(c,Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
-  rects=boxesFor(s,c.width,c.height);
-  const map=new Map(s.items.map(i=>[i.id,i]));
-  for(const b of rects)paint(g,map.get(b.id).pic,b);
+  const s=state,[w,h]=size(s);
+  fit();paintPreview();
   $('sizeText').textContent=w+' × '+h+' px';
   $('count').textContent=(s.demo?'示例 · ':'')+s.items.length+' 张';
   $('sampleTag').hidden=!s.demo;$('clear').hidden=s.demo;
   $('import').querySelector('span').textContent=s.demo?'导入片名图':'继续添加片名图';
   $('shuffle').disabled=s.items.length<2;
-  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
+  $('bigUndo').disabled=$('undo').disabled=!undo.length;$('bigRedo').disabled=$('redo').disabled=!redo.length;
   $('natural').checked=s.natural;
   $('gap').value=s.gap;$('gapValue').textContent=s.gap+' px';
   $('gap').style.setProperty('--pos',s.gap/32*100+'%');
@@ -698,8 +1443,8 @@ function draw(){
   $('custom').querySelector('span').textContent=isCustom?s.ratio:'自定义';
   choose('mode',s.mode);choose('ratio',s.ratio);choose('quality',s.quality);
   const diff=Math.abs(Math.log(s.root.r/target(s.ratio)));
-  $('warning').hidden=diff<.045;
-  $('warning').textContent=s.natural?'已按原图比例调整画布。关闭「保持原图比例」可固定画幅。':'当前画幅会拉伸部分图片。打开「保持原图比例」可避免变形。';
+  $('warning').hidden=diff<.045&&!s.manual;
+  $('warning').textContent=s.manual?'已自动补齐邻图。开启「保持原图比例」可重置手动尺寸。':s.natural?'已按原图比例调整画布。关闭「保持原图比例」可固定画幅。':'当前画幅会拉伸部分图片。打开「保持原图比例」可避免变形。';
   updateSelection();
 }
 async function addFiles(input,replace=false){
@@ -713,9 +1458,10 @@ async function addFiles(input,replace=false){
     const {items,failures}=await readMany(files,existing.length);
     if(cancelled)return;
     if(!items.length){toast('图片读取失败，请试试 JPG、PNG 或 WebP 格式');return}
-    const next=replace?existing.map(i=>i.id===picked?{...items[0],star:i.star}:i):existing.concat(items);
+    const next=replace?existing.map(i=>i.id===picked?{...items[0],star:i.star,factor:i.factor,baseArea:i.baseArea}:i):existing.concat(items);
     if(old.demo){undo=[];redo=[]}
-    commit({demo:false,items:next,seed:newSeed()},true,true);
+    if(replace)commit({items:next,root:Wall.replace(old.root,picked,next.find(i=>i.id===items[0].id))});
+    else commit({demo:false,items:next,seed:newSeed()},true,true);
     if(old.demo){undo=[];$('undo').disabled=true}
     if(failures)toast('成功导入 '+items.length+' 张，另有 '+failures+' 张无法读取，请转成 JPG 或 PNG 后重试');
     else toast(replace?'已替换图片':'已导入 '+items.length+' 张片名图');
@@ -738,6 +1484,7 @@ function blobFrom(canvas,type){
 async function exportImage(){
   if(!ready||busy)return;
   const s=state, [w,h]=size(s),output=document.createElement('canvas');
+  endSize();
   $('result').close();progress('正在生成高清图片',s.items.length);
   let done=false;
   try{
@@ -754,16 +1501,33 @@ async function exportImage(){
     if(cancelled)return;
     if(lastUrl)URL.revokeObjectURL(lastUrl);
     lastUrl=URL.createObjectURL(blob);
-    const name='片名墙-'+s.items.length+'张-'+w+'x'+h+(format==='png'?'.png':'.jpg');
-    $('finished').src=$('download').href=lastUrl;$('download').download=name;
+    const name='TitleWall-'+s.items.length+'-'+w+'x'+h+(format==='png'?'.png':'.jpg');
+    $('original').href=$('download').href=lastUrl;$('download').download=name;
+    // Keep the visible image separate from the download/object URL. On phones
+    // it is an ordinary inline image with the browser's native touch menu.
+    let src=lastUrl;
+    if(touchPhone&&blob.size<18000000){
+      src=await new Promise(resolve=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);reader.onerror=()=>resolve(lastUrl);
+        reader.readAsDataURL(blob);
+      });
+    }
+    if(cancelled)return;
+    $('finished').src=src;
     $('fileInfo').textContent=w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';
     choose('format',format);
     shareFile=null;
     try{
       const f=new File([blob],name,{type:blob.type});
-      if(navigator.canShare?.({files:[f]}))shareFile=f;
+      if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[f]})))shareFile=f;
     }catch{}
     $('shareBtn').hidden=!shareFile;
+    $('shareBtn').querySelector('span').textContent=touchPhone?'存到相册':'系统分享';
+    $('result').classList.toggle('phone',touchPhone);
+    $('instructions').textContent=touchPhone?
+      (shareFile?'点「存到相册」后选择「存储图像」，也可以直接长按上图保存。':'长按上图保存。没有弹出菜单时，点「打开原图」再长按，或用系统浏览器打开本站。'):
+      '点击「下载文件」保存高清原图。';
     done=true;
   }catch(e){
     toast('生成失败，请把导出分辨率调低一档再试');
@@ -798,51 +1562,38 @@ function bind(){
   choices('ratio',ratio=>commit({ratio},true));
   choices('quality',q=>commit({quality:+q}));
   choices('format',val=>{format=val;exportImage()});
-  $('natural').onchange=e=>commit({natural:e.target.checked});
+  $('natural').onchange=e=>{
+    const on=e.target.checked;
+    commit({natural:on,manual:false,fixed:undefined,root:on?Wall.restore(state.root):state.root});
+  };
   for(const id of ['gap','color']){
     const set=end=>slide(id,id==='gap'?Number($(id).value):$(id).value,end);
     $(id).oninput=()=>set(false);$(id).onchange=()=>set(true);
   }
-  $('canvas').onclick=e=>{
-    const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*e.currentTarget.width/r.width,y=(e.clientY-r.top)*e.currentTarget.height/r.height;
-    const item=rects.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);
-    if(!item||sel===item.id)sel=null;
-    else if(sel===null)sel=item.id;
-    else{
-      const root=Wall.swap(state.root,sel,item.id,state.items);
-      commit({root,natural:state.natural||Math.abs(Math.log(root.r/target(state.ratio)))>.045});
-      toast('已交换位置');return;
-    }
-    updateSelection();
-  };
+  bindEditor();
+  bindFactors();
   $('unselect').onclick=()=>{sel=null;updateSelection()};
   $('replace').onclick=()=>$('oneFile').click();
-  $('remove').onclick=()=>commit({items:state.items.filter(i=>i.id!==sel)},true,true);
-  $('starBtn').onclick=()=>{
-    const on=!state.items.find(i=>i.id===sel).star;
-    const items=state.items.map(i=>i.id===sel?{...i,star:on}:i);
-    const id=sel;
-    commit({items},true,true);sel=id;updateSelection();
-    toast(on?'已优先放大这张片名图':'已取消突出');
+  $('remove').onclick=()=>{
+    if(state.items.length<=1)return;
+    const root=Wall.replace(state.root,sel,null);
+    commit({items:state.items.filter(i=>i.id!==sel),root,natural:state.natural||(!state.manual&&Math.abs(Math.log(root.r/target(state.ratio)))>.045)});
   };
-  $('zoom').onclick=()=>{
-    $('large').classList.remove('big');$('large').src=$('canvas').toDataURL('image/jpeg',.95);showDialog('full');
-    $('zoomArea').scrollTo(0,0);
-  };
-  $('large').onclick=e=>{
-    const el=e.currentTarget,container=$('zoomArea'),r=el.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
-    el.style.width=Math.max(r.width*2.3,Math.min(1800,r.width*3.5))+'px';
-    const big=el.classList.toggle('big');
-    if(!big)el.style.width='';
-    container.scrollTo(fx*el.clientWidth-container.clientWidth/2,fy*el.clientHeight-container.clientHeight/2);
-  };
-  $('full').onclose=()=>{$('large').style.width='';$('large').removeAttribute('src')};
+  $('starBtn').onclick=()=>applyOne(0);
   $('export').onclick=exportImage;
   $('shareBtn').onclick=async()=>{
     if(!shareFile)return;
     try{await navigator.share({files:[shareFile]})}
-    catch(e){if(e.name!=='AbortError')$('instructions').textContent='当前浏览器不支持分享，请长按上方图片保存。'}
+    catch(e){
+      if(e.name!=='AbortError'){
+        $('instructions').textContent='分享未能打开。请长按上图，或点「打开原图」再长按保存。';
+        $('shareBtn').hidden=true;
+      }
+    }
   };
+  $('result').addEventListener('close',()=>{
+    $('finished').removeAttribute('src');shareFile=null;
+  });
   document.querySelectorAll('[data-dismiss]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
   document.querySelectorAll('dialog:not(#pending)').forEach(d=>d.addEventListener('click',e=>{
     if(e.target!==d)return;
@@ -885,7 +1636,9 @@ async function init(){
       const [s,files]=await Promise.all([loadKey('layout'),loadKey('sources')]);
       if(s&&files?.length){
         progress('正在恢复上次的拼图',files.length);
-        const {items,failures}=await readMany(files.map(f=>f.file||new File([f.data],f.name,{type:f.type})),0,files);
+        const metadata=files.map((f,i)=>s.adjustments?.[i]?.id===f.id?s.adjustments[i]:f);
+        delete s.adjustments;
+        const {items,failures}=await readMany(files.map(f=>f.file||new File([f.data],f.name,{type:f.type})),0,metadata);
         if(!cancelled&&!failures){
           state={...s,items};savedItems=items;draw();
         }else if(failures)message('上次的部分图片读取失败，请重新导入原图。');
