@@ -1349,8 +1349,8 @@ function bindEditor(){
   $('zoomIn').onclick=()=>zoomAt(bigScale+.5);
   $('zoomOut').onclick=()=>zoomAt(bigScale-.5);
   $('zoomValue').onclick=()=>zoomAt(bigScale===1?2.5:1);
-  $('bigUndo').onclick=()=>historyStep(undo,redo);
-  $('bigRedo').onclick=()=>historyStep(redo,undo);
+  historyButton('bigUndo',()=>historyStep(undo,redo));
+  historyButton('bigRedo',()=>historyStep(redo,undo));
 }
 
 
@@ -1568,6 +1568,28 @@ function commit(patch,arrange=false){
   undo.push(old);if(undo.length>20)undo.shift();
   redo=[];sel=null;state=next;
   draw();persist();
+}
+// A quick touch after a drag can produce pointerup but no synthetic click.
+// Run that tap once, retaining click support for mouse and keyboard.
+function historyButton(id,step){
+  const button=$(id);
+  let start=null,handled=-Infinity;
+  button.onpointerdown=e=>{
+    start=e.isPrimary&&e.pointerType==='touch'&&!button.disabled?e:null;
+  };
+  button.onpointercancel=()=>{start=null};
+  button.onpointerup=e=>{
+    const down=start;start=null;
+    if(!down||down.pointerId!==e.pointerId||button.disabled)return;
+    if(Math.hypot(down.clientX-e.clientX,down.clientY-e.clientY)>12)return;
+    if(!button.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+    handled=performance.now();
+    step();
+  };
+  button.onclick=e=>{
+    if(e.detail&&performance.now()-handled<700)return;
+    step();
+  };
 }
 function historyStep(from,to){
   if(!from.length||busy||!ready||gesture)return;
@@ -1800,8 +1822,8 @@ function bind(){
   $('cancel').onclick=()=>cancelled=true;
   $('pending').oncancel=e=>{e.preventDefault();cancelled=true};
   $('shuffle').onclick=()=>commit({seed:newSeed()},true);
-  $('undo').onclick=()=>historyStep(undo,redo);
-  $('redo').onclick=()=>historyStep(redo,undo);
+  historyButton('undo',()=>historyStep(undo,redo));
+  historyButton('redo',()=>historyStep(redo,undo));
   $('how').onclick=()=>showDialog('guide');
   $('clear').onclick=()=>showDialog('clearBox');
   $('confirmClear').onclick=()=>{
